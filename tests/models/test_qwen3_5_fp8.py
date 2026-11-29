@@ -39,14 +39,18 @@ def test_map_weight_name_default_scale_suffix():
         assert map_weight_name(
             cfg, "model.layers.0.mlp.down_proj.weight_scale_inv"
         ) == ("layers.0.mlp.down_proj.weight_scale", 0)
-           assert map_weight_name(cfg, "model.layers.0.self_attn.k_proj.weight_scale_inv") == ("layers.0.self_attn.qkv_proj.weight_scale", (cfg.num_heads * cfg.head_dim * (2 if cfg.attn_output_gate else 1)) // 128)
-        assert map_weight_name(cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale_inv") == ("layers.0.linear_attn.in_proj_qkvz.weight_scale", cfg.conv_dim // 128)
+        assert map_weight_name(
+               cfg, "model.layers.0.self_attn.k_proj.weight_scale_inv"
+           ) == ("layers.0.self_attn.qkv_proj.weight_scale", 2)
+        assert map_weight_name(
+            cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale_inv") 
+            ) == ("layers.0.linear_attn.in_proj_qkvz.weight_scale", 3)
         assert map_weight_name(
             cfg, "mtp.layers.0.mlp.gate_proj.weight_scale_inv", mtp=True
-        ) == ("layers.0.mlp.gate_up_proj.weight_scale", 0)
+        ) == ("mtp.layers.0.mlp.gate_up_proj.weight_scale", 0)
         assert map_weight_name(
             cfg, "mtp.layers.0.mlp.up_proj.weight_scale_inv", mtp=True
-        ) == ("layers.0.mlp.gate_up_proj.weight_scale", 2)
+        ) == ("mtp.layers.0.mlp.gate_up_proj.weight_scale", 2)
      
 
 def test_map_weight_name_compressed_tensors_scale_suffix():
@@ -62,11 +66,15 @@ def test_map_weight_name_compressed_tensors_scale_suffix():
     assert map_weight_name(
         cfg, "model.layers.0.mlp.down_proj.weight_scale"
     ) == ("layers.0.mlp.down_proj.weight_scale", 0)
-    assert map_weight_name(cfg, "model.layers.0.self_attn.k_proj.weight_scale") == ("layers.0.self_attn.qkv_proj.weight_scale", (cfg.num_heads * cfg.head_dim * (2 if cfg.attn_output_gate else 1)) // 128)
-      assert map_weight_name(cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale") == ("layers.0.linear_attn.in_proj_qkvz.weight_scale", cfg.conv_dim // 128)
+    assert map_weight_name(
+        cfg, "model.layers.0.self_attn.k_proj.weight_scale")
+    ) == ("layers.0.self_attn.qkv_proj.weight_scale", 2)
+    assert map_weight_name(
+        cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale"
+    ) == ("layers.0.linear_attn.in_proj_qkvz.weight_scale", 3)
     assert map_weight_name(
         cfg, "mtp.layers.0.mlp.gate_proj.weight_scale", mtp=True
-    ) == ("layers.0.mlp.gate_up_proj.weight_scale", 0)
+    ) == ("mtp.layers.0.mlp.gate_up_proj.weight_scale", 0)
     assert map_weight_name(
         cfg, "mtp.layers.0.mlp.up_proj.weight_scale", mtp=True
-    ) == ("layers.0.mlp.gate_up_proj.weight_scale", 2)
+    ) == ("mtp.layers.0.mlp.gate_up_proj.weight_scale", 2)
