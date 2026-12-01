@@ -40,10 +40,10 @@ def test_map_weight_name_default_scale_suffix():
             cfg, "model.layers.0.mlp.down_proj.weight_scale_inv"
         ) == ("layers.0.mlp.down_proj.weight_scale", 0)
         assert map_weight_name(
-               cfg, "model.layers.0.self_attn.k_proj.weight_scale_inv"
-           ) == ("layers.0.self_attn.qkv_proj.weight_scale", 2)
+        cfg, "model.layers.0.self_attn.k_proj.weight_scale_inv"
+        ) == ("layers.0.self_attn.qkv_proj.weight_scale", 2)
         assert map_weight_name(
-            cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale_inv") 
+            cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale_inv"
             ) == ("layers.0.linear_attn.in_proj_qkvz.weight_scale", 3)
         assert map_weight_name(
             cfg, "mtp.layers.0.mlp.gate_proj.weight_scale_inv", mtp=True
@@ -51,7 +51,7 @@ def test_map_weight_name_default_scale_suffix():
         assert map_weight_name(
             cfg, "mtp.layers.0.mlp.up_proj.weight_scale_inv", mtp=True
         ) == ("mtp.layers.0.mlp.gate_up_proj.weight_scale", 2)
-     
+    
 
 def test_map_weight_name_compressed_tensors_scale_suffix():
     cfg = _cfg(
@@ -67,7 +67,7 @@ def test_map_weight_name_compressed_tensors_scale_suffix():
         cfg, "model.layers.0.mlp.down_proj.weight_scale"
     ) == ("layers.0.mlp.down_proj.weight_scale", 0)
     assert map_weight_name(
-        cfg, "model.layers.0.self_attn.k_proj.weight_scale")
+        cfg, "model.layers.0.self_attn.k_proj.weight_scale"
     ) == ("layers.0.self_attn.qkv_proj.weight_scale", 2)
     assert map_weight_name(
         cfg, "model.layers.0.linear_attn.in_proj_z.weight_scale"
